@@ -1,0 +1,10 @@
+{
+  "name": {
+    "key": "name",
+    "value": "Миша",
+    "learned_date": "2025-08-14T11:44:38.857933",
+    "source": "user_message: Зови меня Миша...",
+    "confidence": 0.9,
+    "last_updated": "2025-08-14T11:44:38.857933"
+  }
+}

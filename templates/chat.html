@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Чат с Kandinsky 3.0 - Миша</title>
+    
+    <!-- Темный минималистичный дизайн -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок с градиентным эффектом -->
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> AI Чат с Kandinsky 3.0</h1>
+            <p>Интеллектуальный помощник с памятью, поиском и генерацией изображений</p>
+        </header>
+
+        <!-- Индикаторы состояния -->
+        <div class="status-indicators">
+            <div id="semantic-indicator" class="status-indicator">
+                <i class="fas fa-brain"></i> Семантический анализ
+            </div>
+            <div id="memory-indicator" class="status-indicator">
+                <i class="fas fa-memory"></i> Система памяти
+            </div>
+            <div id="search-indicator" class="status-indicator">
+                <i class="fas fa-search"></i> Умный поиск
+            </div>
+        </div>
+
+        <!-- Основная область чата -->
+        <div class="chat-container">
+            <!-- Область сообщений -->
+            <div class="messages-area" id="chat-messages">
+                <!-- Приветственное сообщение -->
+                <div class="message bot-message fade-in">
+                    <div class="message-header">
+                        <div class="message-avatar">AI</div>
+                        <div>
+                            <div class="message-sender">AI Ассистент</div>
+                            <div class="message-time">Сейчас</div>
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            Добро пожаловать! Я AI-ассистент с возможностями:
+                            <br><br>
+                            🧠 <strong>Умный диалог</strong> - понимаю контекст и запоминаю важное<br>
+                            🎨 <strong>Kandinsky 3.0</strong> - создаю изображения по описанию<br>
+                            🔍 <strong>Поиск в интернете</strong> - нахожу актуальную информацию<br>
+                            💾 <strong>Персональная память</strong> - помню наши разговоры<br><br>
+                            
+                            <strong>Команды управления памятью:</strong><br>
+                            • "что ты знаешь обо мне?" - показать сохраненные факты<br>
+                            • "запомни это" - сохранить информацию<br>
+                            • "очисти память" - удалить все данные<br><br>
+                            
+                            <strong>Для создания изображений используйте:</strong><br>
+                            • "нарисуй [описание]"<br>
+                            • "создай изображение [описание]"<br>
+                            • "/generate [описание]"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Боковая панель с информацией о памяти -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-user"></i> Персональные факты</h3>
+                    <div id="personal-facts">
+                        <div class="memory-item">
+                            Персональная информация пока не собрана.
+                            <br><small>Расскажите что-нибудь о себе!</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-history"></i> Статистика памяти</h3>
+                    <div id="memory-stats">
+                        <div class="memory-item">
+                            <span class="memory-key">Записей в памяти:</span> 0
+                        </div>
+                        <div class="memory-item">
+                            <span class="memory-key">Персональных фактов:</span> 0
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cogs"></i> Возможности</h3>
+                    <div class="memory-item">
+                        <span class="memory-key">GigaChat:</span> Активен
+                    </div>
+                    <div class="memory-item">
+                        <span class="memory-key">Kandinsky 3.0:</span> Готов
+                    </div>
+                    <div class="memory-item">
+                        <span class="memory-key">Поиск DuckDuckGo:</span> Доступен
+                    </div>
+                    <div class="memory-item">
+                        <span class="memory-key">Векторная память:</span> Включена
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Индикатор печати -->
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <span>AI размышляет...</span>
+        </div>
+
+        <!-- Область ввода -->
+        <div class="input-area">
+            <form class="input-form" id="chat-form">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="user-input" 
+                        placeholder="Напишите сообщение... (Например: 'Зови меня Миша' или 'Нарисуй красивый закат')"
+                        rows="1"
+                        autocomplete="off"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+                <button type="submit" id="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Отправить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript для интерактивности -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    
+    <script>
+        // Инициализация темного дизайна
+        document.addEventListener('DOMContentLoaded', function() {
+            // Автоматическое изменение размера textarea
+            const textarea = document.getElementById('user-input');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+
+            // Анимация индикаторов при загрузке
+            setTimeout(() => {
+                document.querySelectorAll('.status-indicator').forEach((indicator, index) => {
+                    setTimeout(() => {
+                        indicator.classList.add('active');
+                    }, index * 300);
+                });
+            }, 1000);
+
+            // Эффект свечения для аватара AI
+            setInterval(() => {
+                const aiAvatars = document.querySelectorAll('.bot-message .message-avatar');
+                aiAvatars.forEach(avatar => {
+                    avatar.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        avatar.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }, 5000);
+
+            // Плавная прокрутка к новым сообщениям
+            function scrollToBottom() {
+                const messagesArea = document.getElementById('chat-messages');
+                messagesArea.scrollTo({
+                    top: messagesArea.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Вызываем прокрутку при добавлении новых сообщений
+            const observer = new MutationObserver(scrollToBottom);
+            observer.observe(document.getElementById('chat-messages'), {
+                childList: true,
+                subtree: true
+            });
+        });
+    </script>
+</body>
+</html>
